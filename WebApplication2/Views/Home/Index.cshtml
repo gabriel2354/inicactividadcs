@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5 text-center">
+    <h1 class="display-4 fw-bold mb-4">Bienvenido a la Pokédex MVC</h1>
+    <p class="lead mb-4">
+        Esta es una aplicación ASP.NET Core MVC que consume la <strong>PokeAPI</strong>.<br />
+        Aquí podrás explorar y buscar tus Pokémon favoritos.
+    </p>
+
+    <a asp-controller="Pokemons" asp-action="Index" class="btn btn-primary btn-lg">
+        🔍 Ver Pokémons
+    </a>
+</div>

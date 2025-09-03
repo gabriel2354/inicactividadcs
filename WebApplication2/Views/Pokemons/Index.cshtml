@@ -1,0 +1,73 @@
+﻿@model IEnumerable<WebApplication2.Models.PokemonViewModel>
+
+@{
+    ViewData["Title"] = "Pokemons";
+    int page = ViewBag.Page ?? 1;
+    int limit = ViewBag.Limit ?? 20;
+    int total = ViewBag.Total ?? 0;
+    int totalPages = (int)Math.Ceiling((double)total / limit);
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Pokemons desde la API</h2>
+
+    <form method="get" asp-action="Index" class="mb-4 d-flex">
+        <input type="text" name="q" class="form-control me-2" placeholder="Buscar Pokémon" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var p in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm">
+                        <img src="@p.ImageUrl" class="card-img-top p-3" alt="@p.Name" style="height:150px; object-fit:contain;" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-capitalize">@p.Name</h5>
+                            <p class="text-muted">ID: @p.Id</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-center text-danger">No se encontraron Pokémon.</p>
+        }
+    </div>
+
+    <!-- 🔹 Paginador -->
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                <!-- Botón Anterior -->
+                <li class="page-item @(page <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(page - 1)" asp-route-limit="@limit">
+                        &laquo; Anterior
+                    </a>
+                </li>
+
+                <!-- Mostrar solo páginas cercanas -->
+                @for (int i = Math.Max(1, page - 2); i <= Math.Min(totalPages, page + 2); i++)
+                {
+                    <li class="page-item @(i == page ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-limit="@limit">@i</a>
+                    </li>
+                }
+
+                <!-- Botón Siguiente -->
+                <li class="page-item @(page >= totalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(page + 1)" asp-route-limit="@limit">
+                        Siguiente &raquo;
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+    }
+</div>
